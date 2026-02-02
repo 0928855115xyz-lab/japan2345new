@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>京阪奈 4 人精緻之旅行程表 (Day 2 - Day 5)</title>
+    <style>
+        :root {
+            --primary-color: #2E7D32; /* 深綠色，配合你的圖片風格 */
+            --secondary-color: #E8F5E9; /* 淺綠色背景 */
+            --accent-color: #C62828; /* 重點提醒紅 */
+            --text-color: #333;
+            --light-text: #666;
+            --border-color: #ddd;
+        }
+
+        body {
+            font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2em;
+        }
+
+        header p {
+            margin: 10px 0 0;
+            opacity: 0.9;
+        }
+
+        .day-card {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            margin-bottom: 40px;
+            overflow: hidden;
+            border-left: 10px solid var(--primary-color);
+        }
+
+        .day-header {
+            background-color: var(--secondary-color);
+            padding: 15px 25px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .day-header h2 {
+            margin: 0;
+            color: var(--primary-color);
+            font-size: 1.5em;
+        }
+
+        .day-header span {
+            font-weight: bold;
+            color: var(--text-color);
+        }
+
+        .schedule-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .schedule-table th, .schedule-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        .schedule-table th {
+            background-color: #fafafa;
+            color: #555;
+            font-weight: bold;
+            width: 15%;
+            white-space: nowrap;
+        }
+
+        .schedule-table td.time {
+            font-weight: bold;
+            color: var(--primary-color);
+            width: 15%;
+            white-space: nowrap;
+        }
+
+        .schedule-table td.content {
+            font-weight: bold;
+        }
+
+        .schedule-table td.transport {
+            font-size: 0.9em;
+            color: #555;
+        }
+
+        .schedule-table td.notes {
+            font-size: 0.9em;
+            color: #666;
+            background-color: #fffaf0; /* 筆記欄位給一點暖色底 */
+        }
+
+        .highlight {
+            color: var(--accent-color);
+            font-weight: bold;
+        }
+
+        .summary-section {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            margin-top: 50px;
+        }
+
+        .summary-title {
+            text-align: center;
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+        }
+
+        .transport-detail-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        .transport-detail-table th {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 12px;
+            text-align: left;
+        }
+
+        .transport-detail-table td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .transport-detail-table tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        .footer-note {
+            text-align: center;
+            margin-top: 40px;
+            color: #888;
+            font-size: 0.9em;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 600px) {
+            .schedule-table th, .schedule-table td {
+                display: block;
+                width: 100%;
+            }
+            .schedule-table th {
+                display: none; /* Hide headers on mobile */
+            }
+            .schedule-table tr {
+                display: block;
+                margin-bottom: 15px;
+                border: 1px solid #ddd;
+                border-radius: 5px;
+            }
+            .schedule-table td {
+                border-bottom: none;
+                padding: 8px 15px;
+            }
+            .schedule-table td.time {
+                background-color: var(--secondary-color);
+                padding-top: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container">
+        <h1>京阪奈 4 人精緻之旅 (Day 2 - Day 5)</h1>
+        <p>領隊專用詳細行程表 | 2026年2月</p>
+    </div>
+</header>
+
+<div class="container">
+
+    <div class="day-card">
+        <div class="day-header">
+            <h2>Day 2：神戶港都與動物互動</h2>
+            <span>2月9日 (一) | 宿：神戶美利肯公園東方酒店</span>
+        </div>
+        <table class="schedule-table">
+            <thead>
+                <tr>
+                    <th>時間</th>
+                    <th>行程內容</th>
+                    <th>交通 / 地點</th>
+                    <th>領隊重點筆記</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="time">09:00 - 09:30</td>
+                    <td class="content">【出發】前往動物王國</td>
+                    <td class="transport">Port Liner 港灣人工島線</td>
+                    <td class="notes">從三宮站搭乘，於「京電腦前(神戶動物王國)」站下車。</td>
+                </tr>
+                <tr>
+                    <td class="time">09:30 - 12:30</td>
+                    <td class="content">【觀光】神戶動物王國</td>
+                    <td class="transport">園區內</td>
+                    <td class="notes">室內溫室動物園，必看水豚君、鯨頭鸛。可近距離接觸動物。</td>
+                </tr>
+                <tr>
+                    <td class="time">13:00 - 14:30</td>
+                    <td class="content">【美食】神戶牛鐵板燒</td>
+                    <td class="transport">Steak Land 或 Mouriya</td>
+                    <td class="notes">建議預約午間套餐 (Lunch Set)，CP 值較高。</td>
+                </tr>
+                <tr>
+                    <td class="time">15:00 - 17:00</td>
+                    <td class="content">【觀光】布引香草園</td>
+                    <td class="transport">搭乘夢風船纜車</td>
+                    <td class="notes">從新神戶站旁搭纜車上山，俯瞰神戶港美景。</td>
+                </tr>
+                <tr>
+                    <td class="time">17:30 - 20:00</td>
+                    <td class="content">【夜景】Mosaic 廣場</td>
+                    <td class="transport">神戶港灣區 (Harborland)</td>
+                    <td class="notes">拍攝神戶港塔夜景，逛街購物，晚餐可在此解決。</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="day-card">
+        <div class="day-header">
+            <h2>Day 3：移動至京都與古都巡禮</h2>
+            <span>2月10日 (二) | 宿：空庭露台京都</span>
+        </div>
+        <table class="schedule-table">
+            <thead>
+                <tr>
+                    <th>時間</th>
+                    <th>行程內容</th>
+                    <th>交通 / 地點</th>
+                    <th>領隊重點筆記</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="time">09:30 - 10:30</td>
+                    <td class="content">【移動】前往京都</td>
+                    <td class="transport">JR 新快速 / 阪急 / 私鐵</td>
+                    <td class="notes">建議搭乘 JR 新快速 (往野洲/長濱方向) 至京都站，約 57 分鐘。</td>
+                </tr>
+                <tr>
+                    <td class="time">11:00 - 12:00</td>
+                    <td class="content">【飯店】寄放行李</td>
+                    <td class="transport">四條河原町</td>
+                    <td class="notes">先至空庭露台京都寄放行李，輕裝出遊。</td>
+                </tr>
+                <tr>
+                    <td class="time">12:00 - 13:30</td>
+                    <td class="content">【美食】祇園午餐</td>
+                    <td class="transport">祇園四條周邊</td>
+                    <td class="notes">推薦：天周 (天婦羅丼) 或 鍵善良房 (甜點)。</td>
+                </tr>
+                <tr>
+                    <td class="time">14:00 - 17:00</td>
+                    <td class="content">【觀光】清水寺 & 散策</td>
+                    <td class="transport">巴士 / 步行</td>
+                    <td class="notes">清水舞台 → 二年坂 → 三年坂。這段路人多，請注意安全。</td>
+                </tr>
+                <tr>
+                    <td class="time">17:30 - 18:30</td>
+                    <td class="content">【觀光】八坂神社</td>
+                    <td class="transport">步行</td>
+                    <td class="notes">傍晚燈籠亮起非常美麗，適合拍照。</td>
+                </tr>
+                <tr>
+                    <td class="time">18:30 之後</td>
+                    <td class="content">【晚餐】鴨川納涼床/先斗町</td>
+                    <td class="transport">先斗町巷弄</td>
+                    <td class="notes">體驗京都傳統巷弄氛圍，找間順眼的餐廳用餐。</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="day-card">
+        <div class="day-header">
+            <h2>Day 4：嵐山與宇治 (京都東西大橫貫)</h2>
+            <span>2月11日 (三) | 宿：空庭露台京都</span>
+        </div>
+        <table class="schedule-table">
+            <thead>
+                <tr>
+                    <th>時間</th>
+                    <th>行程內容</th>
+                    <th>交通 / 地點</th>
+                    <th>領隊重點筆記</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="time">08:30 - 09:00</td>
+                    <td class="content">【出發】前往嵐山</td>
+                    <td class="transport">阪急電鐵 (230 JPY)</td>
+                    <td class="notes">河原町站上車，於「桂」站轉乘嵐山線。</td>
+                </tr>
+                <tr>
+                    <td class="time">09:00 - 12:30</td>
+                    <td class="content">【觀光】嵐山散策</td>
+                    <td class="transport">渡月橋、竹林小徑</td>
+                    <td class="notes">渡月橋南側下車後，過橋即達景點核心區。</td>
+                </tr>
+                <tr>
+                    <td class="time">12:30 - 13:30</td>
+                    <td class="content">【美食】嵐山午餐</td>
+                    <td class="transport">天龍寺/商店街</td>
+                    <td class="notes">推薦在嵐山大街用餐，餐後往 JR 車站移動。</td>
+                </tr>
+                <tr>
+                    <td class="time">13:30 - 14:30</td>
+                    <td class="content">【跨區】前往宇治</td>
+                    <td class="transport">JR 線 (510 JPY)</td>
+                    <td class="notes">JR 嵯峨嵐山 → 京都轉乘 → 宇治，車程約 1 小時。</td>
+                </tr>
+                <tr>
+                    <td class="time">14:30 - 17:00</td>
+                    <td class="content">【觀光】宇治風光</td>
+                    <td class="transport">平等院、商店街</td>
+                    <td class="notes">參觀國寶鳳凰堂，商店街有許多抹茶名店 (中村藤吉等)。</td>
+                </tr>
+                <tr>
+                    <td class="time">17:00 - 17:40</td>
+                    <td class="content">【回程】返回飯店</td>
+                    <td class="transport">JR + 京阪 (410 JPY)</td>
+                    <td class="notes">宇治 → 東福寺(轉乘) → 祇園四條，步行回飯店。</td>
+                </tr>
+                <tr>
+                    <td class="time">18:00 之後</td>
+                    <td class="content">【美食】京都晚餐</td>
+                    <td class="transport">四條河原町</td>
+                    <td class="notes">飯店周邊熱鬧非凡，選擇多樣不需趕路。</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="day-card" style="border-left-color: var(--accent-color);">
+        <div class="day-header" style="background-color: #ffebee;">
+            <h2 style="color: var(--accent-color);">Day 5：京都 → 大阪精華遊 (晚1小時版)</h2>
+            <span>2月12日 (四) | 宿：新大阪 karaksa</span>
+        </div>
+        <table class="schedule-table">
+            <thead>
+                <tr>
+                    <th>時間</th>
+                    <th>行程內容</th>
+                    <th>交通 / 地點</th>
+                    <th>領隊重點筆記</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="time">09:31 - 10:14</td>
+                    <td class="content">【出發】離開京都</td>
+                    <td class="transport">阪急京都線 (準急)</td>
+                    <td class="notes">京都河原町站(2號月台)上車，搭至<span class="highlight">「淡路站」</span>準備轉乘。</td>
+                </tr>
+                <tr>
+                    <td class="time">10:18 - 10:40</td>
+                    <td class="content">【轉乘】堺筋線</td>
+                    <td class="transport">淡路 → 惠美須町</td>
+                    <td class="notes">在淡路站轉乘(往天下茶屋方向)，抵達「惠美須町站」3號出口。</td>
+                </tr>
+                <tr>
+                    <td class="time">11:00 - 13:30</td>
+                    <td class="content">【觀光】通天閣</td>
+                    <td class="transport">步行 (3分鐘)</td>
+                    <td class="notes">玩溜滑梯(TOWER SLIDER)，展望台看大阪風景。</td>
+                </tr>
+                <tr>
+                    <td class="time">13:30 - 14:30</td>
+                    <td class="content">【美食】午餐饗宴</td>
+                    <td class="transport">新世界美食區</td>
+                    <td class="notes">推薦：串炸達摩 (通天閣店) 或是平價新鮮的「六鮮壽司」。</td>
+                </tr>
+                <tr>
+                    <td class="time">14:40 - 14:55</td>
+                    <td class="content">【移動】往心齋橋</td>
+                    <td class="transport">地鐵御堂筋線</td>
+                    <td class="notes">從「動物園前站」搭乘，直達「心齋橋站」。</td>
+                </tr>
+                <tr>
+                    <td class="time">15:00 - 18:30</td>
+                    <td class="content">【購物】心齋橋</td>
+                    <td class="transport">心齋橋筋 / 道頓堀</td>
+                    <td class="notes">跑跑人固力果合照、買藥妝伴手禮。</td>
+                </tr>
+                <tr>
+                    <td class="time">18:30 - 18:44</td>
+                    <td class="content">【回程】回飯店</td>
+                    <td class="transport">地鐵御堂筋線</td>
+                    <td class="notes">搭往「新大阪」方向，抵達新大阪站 (4號出口直達)。</td>
+                </tr>
+                <tr>
+                    <td class="time">19:00 之後</td>
+                    <td class="content">【晚餐】新大阪區</td>
+                    <td class="transport">Arde / Eki Marche</td>
+                    <td class="notes">晚餐：蔥燒山本 或 燒肉匠。入住 karaksa hotel grande。</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="summary-section">
+        <h2 class="summary-title">交通工具發車與搭乘時間總表 (關鍵路段)</h2>
+        <p style="text-align: center; margin-bottom: 20px;">※ 以下為依據 2026 年平日時刻表推算之建議班次，請務必提早 5-10 分鐘抵達月台。</p>
+        
+        <table class="transport-detail-table">
+            <thead>
+                <tr>
+                    <th>日期 / 行程</th>
+                    <th>起點站</th>
+                    <th>發車時間</th>
+                    <th>路線 /車種</th>
+                    <th>終點站 / 轉乘資訊</th>
+                    <th>抵達時間</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td rowspan="3"><strong>Day 4</strong><br>京都東西線</td>
+                    <td>京都河原町</td>
+                    <td>08:30 (約)</td>
+                    <td>阪急京都線</td>
+                    <td>桂站 (轉乘嵐山線)</td>
+                    <td>08:50 (約)</td>
+                </tr>
+                <tr>
+                    <td>JR 嵯峨嵐山</td>
+                    <td>13:30 (約)</td>
+                    <td>JR 嵯峨野線</td>
+                    <td>京都站 (轉乘奈良線至宇治)</td>
+                    <td>14:30 (抵達宇治)</td>
+                </tr>
+                <tr>
+                    <td>京阪宇治站</td>
+                    <td>17:00 (約)</td>
+                    <td>京阪宇治線</td>
+                    <td>中書島/東福寺 (轉乘回祇園)</td>
+                    <td>17:40 (抵達祇園)</td>
+                </tr>
+                
+                <tr>
+                    <td rowspan="4"><strong>Day 5</strong><br>京都往大阪<br>(晚1小時版)</td>
+                    <td>京都河原町</td>
+                    <td><span class="highlight">09:31</span></td>
+                    <td>阪急京都線 (準急)</td>
+                    <td>淡路站 (下車轉乘)</td>
+                    <td>10:14</td>
+                </tr>
+                <tr>
+                    <td>淡路站</td>
+                    <td><span class="highlight">10:18</span></td>
+                    <td>地鐵堺筋線</td>
+                    <td>惠美須町站 (通天閣)</td>
+                    <td>10:40</td>
+                </tr>
+                <tr>
+                    <td>動物園前站</td>
+                    <td><span class="highlight">14:40</span></td>
+                    <td>地鐵御堂筋線</td>
+                    <td>心齋橋站</td>
+                    <td>14:46</td>
+                </tr>
+                <tr>
+                    <td>心齋橋站</td>
+                    <td><span class="highlight">18:30</span></td>
+                    <td>地鐵御堂筋線</td>
+                    <td>新大阪站 (4號出口)</td>
+                    <td>18:44</td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <div style="margin-top: 20px; padding: 15px; background-color: #e8f5e9; border-radius: 5px;">
+            <p><strong>💡 領隊操作提醒：</strong></p>
+            <ul>
+                <li><strong>Day 5 轉乘：</strong> 09:31 從河原町出發的車是「準急」，到「淡路站」一定要下車。往天下茶屋的車通常在對面月台，09:18 發車，轉乘時間約 4 分鐘，請迅速移動。</li>
+                <li><strong>票券使用：</strong> Day 5 交通皆可使用 IC 卡 (Suica/ICOCA)，請確認餘額充足 (建議每人至少 2,000 JPY)。</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="footer-note">
+        <p>祝旅途愉快！ Have a nice trip!</p>
+    </div>
+
+</div>
+
+</body>
+</html>
